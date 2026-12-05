@@ -1,0 +1,409 @@
+{
+  "adminCredential": null,
+  "registrations": [],
+  "inquiries": [],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Home & Kitchen Private Label Brand Architecture",
+      "category": "Amazon Private Label",
+      "platform": "Amazon US / UK",
+      "description": "Sample showcase demonstrating end-to-end Private Label niche research, packaging differentiation, Brand Registry storefront, and PPC launch structure.",
+      "details": "Representative agency framework illustrating how a newly sourced home-goods product line moves from supplier RFQ and packaging design to compliant FBA launch, A+ Content deployment, and structured Sponsored Products campaigns.",
+      "scope": [
+        "Product Research & Margin Model",
+        "Supplier Sourcing & Packaging Brief",
+        "SEO Listing & A+ Content",
+        "Launch PPC Architecture"
+      ],
+      "imageUrl": "/src/assets/images/project_amazon_brand_1796460799154.jpg",
+      "isSample": true,
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "proj-2",
+      "title": "Direct-to-Consumer Apparel & Lifestyle Storefront",
+      "category": "Shopify Store Development",
+      "platform": "Shopify",
+      "description": "Sample showcase of a clean, mobile-first D2C Shopify storefront engineered for fast checkout, clear product storytelling, and international currency support.",
+      "details": "Representative Shopify implementation highlighting custom collection architecture, mobile thumb-friendly product pages, conversion-focused slide-out cart, and Meta/Google tracking readiness.",
+      "scope": [
+        "Custom Theme Architecture",
+        "Mobile-First Product UX",
+        "Payment & Shipping Setup",
+        "On-Page Shopify SEO"
+      ],
+      "imageUrl": "/src/assets/images/project_shopify_store_1796460799566.jpg",
+      "isSample": true,
+      "createdAt": "2026-01-18T10:00:00.000Z"
+    },
+    {
+      "id": "proj-3",
+      "title": "GCC Regional Expansion Blueprint (UAE & KSA)",
+      "category": "Amazon UAE",
+      "platform": "Amazon.ae & Amazon.sa",
+      "description": "Sample framework for launching consumer goods across Amazon UAE and Saudi Arabia with regional compliance, bilingual listings, and FBA logistics.",
+      "details": "Demonstrates cross-border market entry methodology tailored specifically for Gulf Cooperation Council buyers, covering VAT considerations, FBA UAE/KSA onboarding, and localized search optimization.",
+      "scope": [
+        "UAE & KSA Niche Validation",
+        "Bilingual Keyword Positioning",
+        "GCC Fulfillment Planning",
+        "Regional Sponsored Ads"
+      ],
+      "imageUrl": "/src/assets/images/project_alibaba_logistics_1796460799425.jpg",
+      "isSample": true,
+      "createdAt": "2026-01-22T10:00:00.000Z"
+    },
+    {
+      "id": "proj-4",
+      "title": "Global B2B Export & Supplier Sourcing Pipeline",
+      "category": "Alibaba B2B",
+      "platform": "Alibaba.com",
+      "description": "Sample B2B trade showcase outlining verified supplier vetting, RFQ negotiation workflows, and Alibaba-to-Shopify dropshipping integration.",
+      "details": "Illustrates structured international trade processes for both manufacturers building Alibaba export profiles and D2C brands sourcing Trade-Assurance protected inventory.",
+      "scope": [
+        "Verified Supplier Shortlisting",
+        "Trade Assurance & Inspection SOP",
+        "Alibaba Minisite Structuring",
+        "B2B Lead Qualification"
+      ],
+      "imageUrl": "/src/assets/images/project_alibaba_logistics_1796460799425.jpg",
+      "isSample": true,
+      "createdAt": "2026-02-01T10:00:00.000Z"
+    },
+    {
+      "id": "proj-5",
+      "title": "Artisan Craft & Digital Goods Marketplace Store",
+      "category": "Etsy",
+      "platform": "Etsy",
+      "description": "Sample Etsy storefront blueprint showcasing 13-tag search optimization, cohesive shop aesthetics, and international shipping configuration.",
+      "details": "Representative Etsy marketplace setup demonstrating how handmade exporters and digital designers structure listings, photo galleries, and shop policies for global buyer discovery.",
+      "scope": [
+        "13-Tag Etsy SEO",
+        "Shop Identity & Policies",
+        "Gallery Visual Direction",
+        "International Shipping Profiles"
+      ],
+      "imageUrl": "/src/assets/images/project_shopify_store_1796460799566.jpg",
+      "isSample": true,
+      "createdAt": "2026-02-05T10:00:00.000Z"
+    },
+    {
+      "id": "proj-6",
+      "title": "Omnichannel Brand Identity & Performance Funnel",
+      "category": "Brand Development",
+      "platform": "Multi-Channel & Meta / Google",
+      "description": "Sample brand development showcase uniting visual packaging identity, landing page optimization, and full-funnel Meta and Google Ads strategy.",
+      "details": "Shows how brand positioning, consistent packaging, and structured digital marketing campaigns work together to transition a business from single-channel trading to an owned brand.",
+      "scope": [
+        "Brand Positioning Strategy",
+        "Packaging & Visual Direction",
+        "Meta & Google Ads Funnel",
+        "Conversion Rate Audit"
+      ],
+      "imageUrl": "/src/assets/images/hero_ecommerce_agency_1796460800269.jpg",
+      "isSample": true,
+      "createdAt": "2026-02-10T10:00:00.000Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "name": "Editable Student Showcase Slot 01",
+      "role": "E-Commerce Training Graduate",
+      "location": "Lahore, Pakistan",
+      "type": "student",
+      "programOrService": "Amazon & Shopify Business Track",
+      "quote": "Placeholder student story slot: Administrators can replace this entry with verified graduate photographs, authentic feedback, and real business milestones from the Admin Dashboard.",
+      "outcome": "Practical Marketplace & Storefront Readiness",
+      "imageUrl": "/src/assets/images/training_university_seminar_1796460800062.jpg",
+      "isPlaceholder": true,
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "test-2",
+      "name": "Editable Student Showcase Slot 02",
+      "role": "Freelance E-Commerce Specialist",
+      "location": "University of the Punjab Cohort",
+      "type": "student",
+      "programOrService": "Amazon Virtual Assistant & Product Hunting",
+      "quote": "Placeholder student story slot: Update this card in the Admin Dashboard to highlight real graduate stories, student project portfolios, and authentic career journeys.",
+      "outcome": "Applied Marketplace Execution Skills",
+      "imageUrl": "/src/assets/images/project_shopify_store_1796460799566.jpg",
+      "isPlaceholder": true,
+      "createdAt": "2026-01-12T10:00:00.000Z"
+    },
+    {
+      "id": "test-3",
+      "name": "Editable Client Feedback Slot 01",
+      "role": "Business Consultancy Partner",
+      "location": "UAE / United Kingdom",
+      "type": "client",
+      "programOrService": "Brand Development & Shopify Store Setup",
+      "quote": "Placeholder client testimonial slot: Administrators can publish verified client endorsements and completed consultancy references here once approved by the client.",
+      "outcome": "Structured Digital Storefront & Launch Strategy",
+      "imageUrl": "/src/assets/images/hero_ecommerce_agency_1796460800269.jpg",
+      "isPlaceholder": true,
+      "createdAt": "2026-01-14T10:00:00.000Z"
+    }
+  ],
+  "trainingPrograms": [
+    {
+      "id": "tr-1",
+      "title": "Amazon Private Label (PL)",
+      "category": "Amazon",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "8 Weeks",
+      "description": "Master end-to-end Private Label brand building on Amazon from product validation and supplier sourcing to Brand Registry and PPC launch.",
+      "skills": [
+        "Niche & Keyword Research",
+        "Alibaba Sourcing & Negotiation",
+        "Listing Copywriting & SEO",
+        "Amazon PPC Launch Strategy"
+      ]
+    },
+    {
+      "id": "tr-2",
+      "title": "Amazon Wholesale FBA",
+      "category": "Amazon",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "6 Weeks",
+      "description": "Learn how to partner with authorized distributors and brands, analyze Keepa charts, win the Buy Box, and manage FBA wholesale operations.",
+      "skills": [
+        "Distributor & Brand Outreach",
+        "Keepa & Buy Box Analysis",
+        "Supplier Sheet Scanning",
+        "FBA Prep & Inventory Flow"
+      ]
+    },
+    {
+      "id": "tr-3",
+      "title": "Amazon Virtual Assistant (VA)",
+      "category": "Amazon",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "6 Weeks",
+      "description": "Practical training designed to prepare you for freelance or agency roles managing Seller Central accounts for international clients.",
+      "skills": [
+        "Seller Central Operations",
+        "Product Hunting & Sourcing",
+        "Listing Creation & Cases",
+        "Client Reporting & Freelance Delivery"
+      ]
+    },
+    {
+      "id": "tr-4",
+      "title": "Amazon Product Hunting",
+      "category": "Amazon",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "4 Weeks",
+      "description": "Focused, hands-on workshop on identifying profitable Private Label and Wholesale products using live marketplace data and unit economics.",
+      "skills": [
+        "Demand & Competition Filtering",
+        "Margin & FBA Fee Modeling",
+        "Patent & Gate Checks",
+        "Feasibility Presentation"
+      ]
+    },
+    {
+      "id": "tr-5",
+      "title": "Amazon UAE Marketplace",
+      "category": "Amazon GCC",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "5 Weeks",
+      "description": "Learn the specifics of selling on Amazon.ae including UAE seller registration, regional product demand, Easy Ship, and FBA UAE.",
+      "skills": [
+        "Amazon.ae Account Setup",
+        "UAE Product Research",
+        "GCC Sourcing & Shipping",
+        "UAE Sponsored Ads"
+      ]
+    },
+    {
+      "id": "tr-6",
+      "title": "Amazon KSA Marketplace",
+      "category": "Amazon GCC",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "5 Weeks",
+      "description": "Practical guide to operating on Amazon.sa in Saudi Arabia, covering market dynamics, localization, compliance, and fulfillment.",
+      "skills": [
+        "Amazon.sa Market Analysis",
+        "Localized Listing Structure",
+        "KSA Logistics & COD Dynamics",
+        "Regional Brand Scaling"
+      ]
+    },
+    {
+      "id": "tr-7",
+      "title": "Shopify Store Creation",
+      "category": "Shopify",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "6 Weeks",
+      "description": "Build professional, high-converting Shopify e-commerce stores from scratch for local Pakistani brands or international D2C clients.",
+      "skills": [
+        "Store & Domain Configuration",
+        "Theme Design & Customization",
+        "Payment & COD Integration",
+        "Conversion & Speed Setup"
+      ]
+    },
+    {
+      "id": "tr-8",
+      "title": "Shopify Dropshipping",
+      "category": "Shopify",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "6 Weeks",
+      "description": "Understand international dropshipping fundamentals: product testing, supplier automation, persuasive store design, and paid ad testing.",
+      "skills": [
+        "Winning Product Discovery",
+        "Automated Fulfillment Workflows",
+        "High-Converting Product Pages",
+        "Meta & TikTok Ad Basics"
+      ]
+    },
+    {
+      "id": "tr-9",
+      "title": "Alibaba B2B Business",
+      "category": "Alibaba",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "4 Weeks",
+      "description": "Learn international B2B trade on Alibaba.com—both for sourcing inventory safely and helping manufacturers sell globally.",
+      "skills": [
+        "Supplier Verification & RFQs",
+        "Trade Assurance & Contracts",
+        "Export Profile Optimization",
+        "B2B Buyer Communication"
+      ]
+    },
+    {
+      "id": "tr-10",
+      "title": "Alibaba Dropshipping on Shopify",
+      "category": "Alibaba",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "4 Weeks",
+      "description": "Bridge Alibaba B2B suppliers directly with Shopify D2C storefronts to achieve stronger product margins and reliable order fulfillment.",
+      "skills": [
+        "Alibaba Dropshipping Center",
+        "Supplier SLA Vetting",
+        "Shopify Sync & Pricing Rules",
+        "Order Tracking Automation"
+      ]
+    },
+    {
+      "id": "tr-11",
+      "title": "Etsy Business",
+      "category": "Marketplaces",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "5 Weeks",
+      "description": "Launch and grow an Etsy shop for handmade goods, print-on-demand products, or digital downloads with structured Etsy SEO.",
+      "skills": [
+        "Etsy Shop Setup & Policies",
+        "Digital & POD Product Research",
+        "13-Tag Etsy Search SEO",
+        "Visual Mockups & Ads"
+      ]
+    },
+    {
+      "id": "tr-12",
+      "title": "eBay Business for Pakistani Sellers",
+      "category": "Marketplaces",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "5 Weeks",
+      "description": "Step-by-step training tailored for Pakistani entrepreneurs to build compliant cross-border eBay selling operations.",
+      "skills": [
+        "Account Setup & Limits Growth",
+        "Sell-Through Product Hunting",
+        "Cassini SEO Listings",
+        "Order & Compliance Management"
+      ]
+    },
+    {
+      "id": "tr-13",
+      "title": "Digital Marketing",
+      "category": "Marketing",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "8 Weeks",
+      "description": "Master Meta (Facebook & Instagram) Ads, Google Ads, Search Engine Optimization, and conversion strategy for e-commerce growth.",
+      "skills": [
+        "Meta Ads Manager & Pixel",
+        "Google Search & Shopping Ads",
+        "On-Page & Technical SEO",
+        "Funnel & ROAS Analytics"
+      ]
+    },
+    {
+      "id": "tr-14",
+      "title": "Freelancing",
+      "category": "Career",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "4 Weeks",
+      "description": "Turn your e-commerce and digital marketing expertise into an independent international service career with strong client acquisition habits.",
+      "skills": [
+        "Service Packaging & Pricing",
+        "Proposal & Discovery Calls",
+        "Portfolio Presentation",
+        "Long-Term Client Retention"
+      ]
+    },
+    {
+      "id": "tr-15",
+      "title": "AI Tools for E-Commerce",
+      "category": "Technology",
+      "level": "Beginner",
+      "mode": "Online & Physical Classes",
+      "duration": "4 Weeks",
+      "description": "Apply modern AI workflows responsibly to speed up product research synthesis, listing copywriting, ad creative briefs, and store operations.",
+      "skills": [
+        "Research & Data Summarization",
+        "Listing & Ad Copy Workflows",
+        "Customer Support Templates",
+        "Visual Brief Automation"
+      ]
+    },
+    {
+      "id": "tr-16",
+      "title": "Complete E-Commerce Business Development",
+      "category": "Comprehensive",
+      "level": "Beginner to Intermediate",
+      "mode": "Online & Physical Classes",
+      "duration": "12 Weeks",
+      "description": "Flagship comprehensive track combining Amazon, Shopify, Alibaba sourcing, Etsy/eBay foundations, and Digital Marketing into one business roadmap.",
+      "skills": [
+        "Multi-Marketplace Strategy",
+        "Brand & Supply Chain Setup",
+        "D2C & Marketplace Execution",
+        "Full Business Launch Plan"
+      ]
+    }
+  ],
+  "serviceOverrides": {},
+  "newsletterSubscribers": [],
+  "settings": {
+    "businessName": "Khurram Mirza E-Commerce & Digital Solutions",
+    "founderName": "Khurram Mirza",
+    "whatsappNumber": "923000000000",
+    "businessEmail": "contact@khurrammirza.com",
+    "officeLocation": "Lahore, Pakistan · Serving PK, UK, UAE, KSA & Global Markets",
+    "socialLinks": {
+      "linkedin": "https://www.linkedin.com",
+      "facebook": "https://www.facebook.com",
+      "instagram": "https://www.instagram.com",
+      "youtube": "https://www.youtube.com"
+    },
+    "analyticsId": "",
+    "searchConsoleCode": ""
+  }
+}

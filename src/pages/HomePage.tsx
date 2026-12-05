@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { AnimatedCounter } from '../components/AnimatedCounter.tsx';
+import { HeroSlider } from '../components/HeroSlider.tsx';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { SiteImage } from '../components/SiteImage.tsx';
 import { useSite } from '../context/SiteContext.tsx';
@@ -63,6 +64,9 @@ export function HomePage() {
         title="Khurram Mirza E-Commerce & Digital Solutions | Consultancy & Training"
         description="We build your brand. You grow your business. Amazon, Shopify, Alibaba, Etsy, eBay services, digital marketing, and UK-certified E-Commerce training."
       />
+
+      {/* HERO IMAGE SLIDER */}
+      <HeroSlider />
 
       {/* 1. HERO SECTION */}
       <section className="bg-navy-950 text-white border-b border-navy-800">

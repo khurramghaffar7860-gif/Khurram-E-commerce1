@@ -6,9 +6,56 @@ interface SiteImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  priority?: boolean;
+  sizes?: string;
 }
 
-export function SiteImage({ src, alt, className = '', fallbackTitle }: SiteImageProps) {
+const OPTIMIZED_WEBP_MAP: Record<string, { srcSet: string; width: number; height: number }> = {
+  '/assets/aistudio/Untitled_design_f7cea248.png': {
+    srcSet: '/assets/optimized/founder-640.webp 640w, /assets/optimized/founder-960.webp 960w',
+    width: 1280,
+    height: 769,
+  },
+  '/src/assets/images/hero_ecommerce_agency_1796460800269.jpg': {
+    srcSet:
+      '/assets/optimized/hero_ecommerce_agency_1796460800269-480.webp 480w, /assets/optimized/hero_ecommerce_agency_1796460800269-900.webp 900w',
+    width: 1200,
+    height: 750,
+  },
+  '/src/assets/images/project_alibaba_logistics_1796460799425.jpg': {
+    srcSet:
+      '/assets/optimized/project_alibaba_logistics_1796460799425-480.webp 480w, /assets/optimized/project_alibaba_logistics_1796460799425-900.webp 900w',
+    width: 1200,
+    height: 800,
+  },
+  '/src/assets/images/project_amazon_brand_1796460799154.jpg': {
+    srcSet:
+      '/assets/optimized/project_amazon_brand_1796460799154-480.webp 480w, /assets/optimized/project_amazon_brand_1796460799154-900.webp 900w',
+    width: 1200,
+    height: 800,
+  },
+  '/src/assets/images/project_shopify_store_1796460799566.jpg': {
+    srcSet:
+      '/assets/optimized/project_shopify_store_1796460799566-480.webp 480w, /assets/optimized/project_shopify_store_1796460799566-900.webp 900w',
+    width: 1200,
+    height: 800,
+  },
+  '/src/assets/images/training_university_seminar_1796460800062.jpg': {
+    srcSet:
+      '/assets/optimized/training_university_seminar_1796460800062-480.webp 480w, /assets/optimized/training_university_seminar_1796460800062-900.webp 900w',
+    width: 1200,
+    height: 800,
+  },
+};
+
+export function SiteImage({
+  src,
+  alt,
+  className = '',
+  fallbackTitle,
+  priority = false,
+  sizes = '(max-width: 768px) 100vw, 45vw',
+}: SiteImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -26,10 +73,34 @@ export function SiteImage({ src, alt, className = '', fallbackTitle }: SiteImage
     );
   }
 
+  const optimized = OPTIMIZED_WEBP_MAP[src];
+
+  if (optimized) {
+    return (
+      <picture className="contents">
+        <source type="image/webp" srcSet={optimized.srcSet} sizes={sizes} />
+        <img
+          src={src}
+          alt={alt}
+          width={optimized.width}
+          height={optimized.height}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className={className}
+        />
+      </picture>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

@@ -92,13 +92,37 @@ export function sanitizeHref(url: string | undefined, fallback = '#'): string {
   return fallback;
 }
 
+const PUBLIC_CACHE_KEY = 'km_public_content_v1';
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+function readPublicCache(): PublicContentResponse | null {
+  try {
+    const raw = window.sessionStorage.getItem(PUBLIC_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { ts?: number; data?: PublicContentResponse };
+    if (!parsed.ts || !parsed.data || Date.now() - parsed.ts > CACHE_TTL_MS) {
+      return null;
+    }
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
 export function SiteProvider({ children }: { children: React.ReactNode }) {
-  const [projects, setProjects] = useState<ProjectItem[]>(INITIAL_PROJECTS);
-  const [testimonials, setTestimonials] = useState<TestimonialItem[]>(INITIAL_TESTIMONIALS);
-  const [trainingPrograms, setTrainingPrograms] = useState<TrainingProgram[]>(INITIAL_TRAINING_PROGRAMS);
-  const [serviceOverrides, setServiceOverrides] = useState<Record<string, string>>({});
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
-  const [loadingContent, setLoadingContent] = useState(true);
+  const initialCache = typeof window !== 'undefined' ? readPublicCache() : null;
+  const [projects, setProjects] = useState<ProjectItem[]>(initialCache?.projects || INITIAL_PROJECTS);
+  const [testimonials, setTestimonials] = useState<TestimonialItem[]>(
+    initialCache?.testimonials || INITIAL_TESTIMONIALS
+  );
+  const [trainingPrograms, setTrainingPrograms] = useState<TrainingProgram[]>(
+    initialCache?.trainingPrograms || INITIAL_TRAINING_PROGRAMS
+  );
+  const [serviceOverrides, setServiceOverrides] = useState<Record<string, string>>(
+    initialCache?.serviceOverrides || {}
+  );
+  const [settings, setSettings] = useState<SiteSettings>(initialCache?.settings || DEFAULT_SETTINGS);
+  const [loadingContent, setLoadingContent] = useState(false);
   // Admin token is held strictly in JS memory (never localStorage/sessionStorage)
   const [adminToken, setAdminToken] = useState<string | null>(null);
 
@@ -112,6 +136,14 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       if (Array.isArray(data.trainingPrograms)) setTrainingPrograms(data.trainingPrograms);
       if (data.serviceOverrides) setServiceOverrides(data.serviceOverrides);
       if (data.settings) setSettings(data.settings);
+      try {
+        window.sessionStorage.setItem(
+          PUBLIC_CACHE_KEY,
+          JSON.stringify({ ts: Date.now(), data })
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
     } catch {
       // Fallback defaults remain active if offline
     } finally {
@@ -120,7 +152,11 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refreshContent();
+    // Defer background catalog sync slightly so hero slider & critical render get full network priority
+    const timer = window.setTimeout(() => {
+      refreshContent();
+    }, 600);
+    return () => window.clearTimeout(timer);
   }, [refreshContent]);
 
   const buildWhatsAppUrl = useCallback(

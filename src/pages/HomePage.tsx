@@ -489,7 +489,7 @@ export function HomePage() {
       </section>
 
       {/* 6. E-COMMERCE TRAINING PROGRAMS PREVIEW */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="cv-auto py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2 max-w-2xl">
@@ -541,7 +541,7 @@ export function HomePage() {
       </section>
 
       {/* 7. OUR PROJECTS PREVIEW */}
-      <section className="py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
+      <section className="cv-auto py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2 max-w-2xl">
@@ -609,7 +609,7 @@ export function HomePage() {
       </section>
 
       {/* 8. OUR WORKING PROCESS (6 STEPS) */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="cv-auto py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-2 mb-12">
             <p className="text-xs font-semibold text-blue-700">Our Working Process</p>
@@ -636,7 +636,7 @@ export function HomePage() {
       </section>
 
       {/* 9 & 10. STUDENT SUCCESS STORIES & CLIENT TESTIMONIALS */}
-      <section className="py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
+      <section className="cv-auto py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3 mb-12">
             <p className="text-xs font-semibold text-blue-700">
@@ -693,7 +693,7 @@ export function HomePage() {
       </section>
 
       {/* 11. FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="cv-auto py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-2 mb-10">
             <p className="text-xs font-semibold text-blue-700">Frequently Asked Questions</p>

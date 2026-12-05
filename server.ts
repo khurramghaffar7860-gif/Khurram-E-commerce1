@@ -3,6 +3,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { createServer as createViteServer } from 'vite';
 import {
   hashPassword,
@@ -159,19 +160,49 @@ async function startServer() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '4mb' }));
 
-  // Serve uploaded assets cleanly from public/uploads
-  app.use('/uploads', express.static(UPLOADS_DIR));
+  // Serve optimized images, static assets, and uploaded assets with aggressive browser caching
+  app.use(
+    '/assets/optimized',
+    express.static(path.resolve(process.cwd(), 'public', 'assets', 'optimized'), {
+      maxAge: '365d',
+      immutable: true,
+    })
+  );
+  app.use(
+    '/assets/aistudio',
+    express.static(path.resolve(process.cwd(), 'public', 'assets', 'aistudio'), {
+      maxAge: '7d',
+    })
+  );
+  app.use(
+    '/src/assets/images',
+    express.static(path.resolve(process.cwd(), 'src', 'assets', 'images'), {
+      maxAge: '7d',
+    })
+  );
+  app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d' }));
 
-  // Public content endpoint (strictly non-PII)
-  app.get('/api/public/content', (_req, res) => {
+  // Public content endpoint (strictly non-PII, cached + gzip-compressed)
+  app.get('/api/public/content', (req, res) => {
     const store = readStore();
-    res.json({
+    const payload = JSON.stringify({
       projects: store.projects,
       testimonials: store.testimonials,
       trainingPrograms: store.trainingPrograms,
       serviceOverrides: store.serviceOverrides,
       settings: store.settings,
     });
+    res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Vary', 'Accept-Encoding');
+
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    if (acceptEncoding.includes('gzip')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.send(zlib.gzipSync(payload));
+      return;
+    }
+    res.send(payload);
   });
 
   // Public Student Training Registration
@@ -938,8 +969,16 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      '/assets',
+      express.static(path.resolve(distDir, 'assets'), {
+        maxAge: '365d',
+        immutable: true,
+      })
+    );
+    app.use(express.static(distDir, { maxAge: '1h' }));
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.resolve(distDir, 'index.html'));
     });
   }

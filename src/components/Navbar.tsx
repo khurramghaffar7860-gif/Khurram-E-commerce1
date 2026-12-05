@@ -28,12 +28,22 @@ export function Navbar() {
           aria-label="Khurram Business Consulting Home"
           className="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          <img
-            src="/assets/aistudio/brown_minimalist_excavator_logo_design_950e2496.png"
-            alt="Khurram Business Consulting"
-            referrerPolicy="no-referrer"
-            className="h-16 sm:h-20 w-auto object-contain"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/assets/optimized/logo-160.webp 1x, /assets/optimized/logo-320.webp 2x"
+            />
+            <img
+              src="/assets/aistudio/brown_minimalist_excavator_logo_design_950e2496.png"
+              alt="Khurram Business Consulting"
+              width={80}
+              height={80}
+              decoding="sync"
+              fetchPriority="high"
+              referrerPolicy="no-referrer"
+              className="h-16 sm:h-20 w-auto object-contain"
+            />
+          </picture>
         </Link>
 
         <nav

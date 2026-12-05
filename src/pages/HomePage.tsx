@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Layers,
   MessageCircle,
-  Phone,
   ShieldCheck,
 } from 'lucide-react';
 import { AnimatedCounter } from '../components/AnimatedCounter.tsx';
@@ -24,7 +23,7 @@ import {
 } from '../data/catalog.ts';
 
 export function HomePage() {
-  const { projects, testimonials, trainingPrograms, buildWhatsAppUrl, buildCallUrl, formatDisplayPhone } = useSite();
+  const { projects, testimonials, trainingPrograms, buildWhatsAppUrl } = useSite();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterState, setNewsletterState] = useState<{
@@ -128,13 +127,6 @@ export function HomePage() {
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Direct WhatsApp Inquiry</span>
-                  </a>
-                  <a
-                    href={buildCallUrl()}
-                    className="inline-flex items-center gap-2 text-blue-300 hover:text-white font-medium transition-colors"
-                  >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                    <span>Call {formatDisplayPhone()}</span>
                   </a>
                 </div>
               </div>
@@ -475,13 +467,6 @@ export function HomePage() {
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Message on WhatsApp</span>
                 </a>
-                <a
-                  href={buildCallUrl()}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-blue-300 border border-blue-500/40 hover:bg-navy-900 rounded-lg transition-colors"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span>Call Now</span>
-                </a>
               </div>
             </div>
           </div>
@@ -769,13 +754,6 @@ export function HomePage() {
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Chat on WhatsApp</span>
-              </a>
-              <a
-                href={buildCallUrl()}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-blue-300 border border-blue-500/40 hover:bg-navy-950 rounded-lg transition-colors"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                <span>Call {formatDisplayPhone()}</span>
               </a>
             </div>
           </div>

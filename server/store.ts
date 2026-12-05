@@ -52,7 +52,7 @@ function getDefaultSettings(): SiteSettings {
     businessName: 'Khurram Mirza E-Commerce & Digital Solutions',
     founderName: 'Khurram Mirza',
     whatsappNumber: normalizePhoneDigits(process.env.WHATSAPP_NUMBER || '00923075876255'),
-    businessEmail: process.env.ADMIN_EMAIL || 'contact@khurrammirza.com',
+    businessEmail: process.env.ADMIN_EMAIL || 'khurramghaffar11@gmail.com',
     officeLocation: 'Lahore, Pakistan · Serving PK, UK, UAE, KSA & Global Markets',
     socialLinks: {
       linkedin: 'https://www.linkedin.com',
@@ -112,6 +112,10 @@ export function readStore(): DatabaseState {
           !parsed.settings?.whatsappNumber || parsed.settings.whatsappNumber === '923000000000'
             ? defaults.settings.whatsappNumber
             : normalizePhoneDigits(parsed.settings.whatsappNumber),
+        businessEmail:
+          !parsed.settings?.businessEmail || parsed.settings.businessEmail === 'contact@khurrammirza.com'
+            ? defaults.settings.businessEmail
+            : parsed.settings.businessEmail,
         socialLinks: {
           ...defaults.settings.socialLinks,
           ...(parsed.settings?.socialLinks || {}),

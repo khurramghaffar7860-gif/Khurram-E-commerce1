@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { SiteImage } from '../components/SiteImage.tsx';
-import { toCallLink, toWhatsAppLink, useSite } from '../context/SiteContext.tsx';
+import { toWhatsAppLink, useSite } from '../context/SiteContext.tsx';
 import { PROJECT_CATEGORIES, SERVICE_CATEGORIES } from '../data/catalog.ts';
 import type {
   ContactInquiry,
@@ -1020,14 +1020,6 @@ export function AdminPage() {
                                         WhatsApp
                                       </a>
                                     )}
-                                    {(reg.phoneNumber || reg.whatsappNumber) && (
-                                      <a
-                                        href={toCallLink(reg.phoneNumber || reg.whatsappNumber)}
-                                        className="text-navy-900 font-semibold hover:underline"
-                                      >
-                                        Call
-                                      </a>
-                                    )}
                                     <button
                                       type="button"
                                       onClick={() => setSelectedStudent(reg)}
@@ -1127,25 +1119,17 @@ export function AdminPage() {
                                     </td>
                                     <td className="py-3 text-right whitespace-nowrap space-x-3">
                                       {waDigits && (
-                                        <>
-                                          <a
-                                            href={toWhatsAppLink(
-                                              inq.whatsappNumber,
-                                              `Hello ${inq.fullName}, regarding your inquiry (${inq.inquiryNumber}) for ${inq.requiredService}...`
-                                            )}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-emerald-700 font-semibold hover:underline"
-                                          >
-                                            WhatsApp
-                                          </a>
-                                          <a
-                                            href={toCallLink(inq.whatsappNumber)}
-                                            className="text-navy-900 font-semibold hover:underline"
-                                          >
-                                            Call
-                                          </a>
-                                        </>
+                                        <a
+                                          href={toWhatsAppLink(
+                                            inq.whatsappNumber,
+                                            `Hello ${inq.fullName}, regarding your inquiry (${inq.inquiryNumber}) for ${inq.requiredService}...`
+                                          )}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="text-emerald-700 font-semibold hover:underline"
+                                        >
+                                          WhatsApp
+                                        </a>
                                       )}
                                       <button
                                         type="button"
@@ -1549,7 +1533,7 @@ export function AdminPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-semibold text-slate-700 mb-1">
-                            WhatsApp &amp; Call Number (e.g. 923075876255 or 00923075876255)
+                            WhatsApp Number (digits with country code)
                           </label>
                           <input
                             type="text"

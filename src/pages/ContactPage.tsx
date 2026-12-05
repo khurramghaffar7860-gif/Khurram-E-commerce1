@@ -7,7 +7,6 @@ import {
   Loader2,
   Mail,
   MessageCircle,
-  Phone,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { useSite } from '../context/SiteContext.tsx';
@@ -39,7 +38,7 @@ const INITIAL_CONTACT: ContactFormState = {
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
-  const { settings, buildWhatsAppUrl, buildCallUrl, formatDisplayPhone } = useSite();
+  const { settings, buildWhatsAppUrl } = useSite();
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -161,13 +160,6 @@ export function ContactPage() {
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Continue on WhatsApp</span>
-                  </a>
-                  <a
-                    href={buildCallUrl()}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-navy-950 hover:bg-navy-800 rounded-lg transition-colors"
-                  >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                    <span>Call {formatDisplayPhone()}</span>
                   </a>
                   <button
                     type="button"
@@ -339,7 +331,7 @@ export function ContactPage() {
                 on WhatsApp or email.
               </p>
 
-              <div className="space-y-3 pt-2">
+              <div className="space-y-4 pt-2">
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
@@ -349,27 +341,8 @@ export function ContactPage() {
                   <MessageCircle className="w-5 h-5" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
                 </a>
-                <a
-                  href={buildCallUrl()}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span>Call {formatDisplayPhone()}</span>
-                </a>
 
                 <div className="border-t border-navy-800 pt-4 space-y-3 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-blue-400 mt-1 shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className="text-xs text-slate-400">Direct Phone / WhatsApp</p>
-                      <a
-                        href={buildCallUrl()}
-                        className="text-white hover:underline font-medium"
-                      >
-                        {formatDisplayPhone()}
-                      </a>
-                    </div>
-                  </div>
                   <div className="flex items-start gap-3">
                     <Mail className="w-4 h-4 text-blue-400 mt-1 shrink-0" aria-hidden="true" />
                     <div>

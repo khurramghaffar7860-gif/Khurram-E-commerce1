@@ -23,8 +23,6 @@ interface SiteContextValue {
   adminToken: string | null;
   setAdminToken: (token: string | null) => void;
   buildWhatsAppUrl: (customMessage?: string) => string;
-  buildCallUrl: () => string;
-  formatDisplayPhone: () => string;
 }
 
 const DEFAULT_PHONE_DIGITS = '923075876255';
@@ -46,24 +44,11 @@ export function toWhatsAppLink(rawPhone: string | undefined, customMessage?: str
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-export function toCallLink(rawPhone: string | undefined): string {
-  const digits = normalizeInternationalDigits(rawPhone);
-  return `tel:+${digits}`;
-}
-
-export function formatInternationalPhone(rawPhone: string | undefined): string {
-  const digits = normalizeInternationalDigits(rawPhone);
-  if (/^92\d{10}$/.test(digits)) {
-    return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
-  }
-  return `+${digits}`;
-}
-
 const DEFAULT_SETTINGS: SiteSettings = {
   businessName: 'Khurram Mirza E-Commerce & Digital Solutions',
   founderName: 'Khurram Mirza',
   whatsappNumber: DEFAULT_PHONE_DIGITS,
-  businessEmail: 'contact@khurrammirza.com',
+  businessEmail: 'khurramghaffar11@gmail.com',
   officeLocation: 'Lahore, Pakistan · Serving PK, UK, UAE, KSA & Global Markets',
   socialLinks: {
     linkedin: 'https://www.linkedin.com',
@@ -92,7 +77,7 @@ export function sanitizeHref(url: string | undefined, fallback = '#'): string {
   return fallback;
 }
 
-const PUBLIC_CACHE_KEY = 'km_public_content_v1';
+const PUBLIC_CACHE_KEY = 'km_public_content_v2';
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 function readPublicCache(): PublicContentResponse | null {
@@ -164,16 +149,6 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     [settings.whatsappNumber]
   );
 
-  const buildCallUrl = useCallback(
-    () => toCallLink(settings.whatsappNumber),
-    [settings.whatsappNumber]
-  );
-
-  const formatDisplayPhone = useCallback(
-    () => formatInternationalPhone(settings.whatsappNumber),
-    [settings.whatsappNumber]
-  );
-
   return (
     <SiteContext.Provider
       value={{
@@ -187,8 +162,6 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         adminToken,
         setAdminToken,
         buildWhatsAppUrl,
-        buildCallUrl,
-        formatDisplayPhone,
       }}
     >
       {children}

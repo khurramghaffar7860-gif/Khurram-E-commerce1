@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Loader2, MessageCircle, Phone } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead.tsx';
 import { useSite } from '../context/SiteContext.tsx';
 import { REGISTRATION_COURSE_OPTIONS } from '../data/catalog.ts';
@@ -59,7 +59,7 @@ const INITIAL_FORM: FormState = {
 
 export function RegisterPage() {
   const [searchParams] = useSearchParams();
-  const { buildWhatsAppUrl, buildCallUrl, formatDisplayPhone } = useSite();
+  const { buildWhatsAppUrl } = useSite();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -220,13 +220,6 @@ export function RegisterPage() {
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Follow Up on WhatsApp</span>
-                </a>
-                <a
-                  href={buildCallUrl()}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-navy-950 hover:bg-navy-800 rounded-lg transition-colors"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span>Call {formatDisplayPhone()}</span>
                 </a>
                 <button
                   type="button"

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, Mail, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUp, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { sanitizeHref, useSite } from '../context/SiteContext.tsx';
 
 export function Footer() {
-  const { settings, buildWhatsAppUrl, buildCallUrl, formatDisplayPhone } = useSite();
+  const { settings, buildWhatsAppUrl } = useSite();
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -33,15 +33,6 @@ export function Footer() {
                 <Mail className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
                 <span>{settings.businessEmail}</span>
               </a>
-              <div>
-                <a
-                  href={buildCallUrl()}
-                  className="inline-flex items-center gap-2 text-xs text-slate-300 hover:text-white transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-blue-400 shrink-0" aria-hidden="true" />
-                  <span>Call {formatDisplayPhone()}</span>
-                </a>
-              </div>
               <div>
                 <a
                   href={buildWhatsAppUrl()}

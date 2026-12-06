@@ -16,6 +16,30 @@ const OPTIMIZED_WEBP_MAP: Record<string, { srcSet: string; width: number; height
     width: 1280,
     height: 769,
   },
+  '/assets/aistudio/E-Commerce_Trainer_Seminar_Poster_6eaac9cd.png': {
+    srcSet:
+      '/assets/optimized/about-seminar-1-640.webp 640w, /assets/optimized/about-seminar-1-1100.webp 1100w',
+    width: 1672,
+    height: 941,
+  },
+  '/assets/aistudio/E-Commerce_Training_Seminar_Banner_765254eb.png': {
+    srcSet:
+      '/assets/optimized/about-seminar-2-640.webp 640w, /assets/optimized/about-seminar-2-1100.webp 1100w',
+    width: 1672,
+    height: 941,
+  },
+  '/assets/aistudio/E-Commerce_Training_with_Khurram_Mirza__1__943e9bce.png': {
+    srcSet:
+      '/assets/optimized/about-seminar-3-640.webp 640w, /assets/optimized/about-seminar-3-1100.webp 1100w',
+    width: 1672,
+    height: 941,
+  },
+  '/assets/aistudio/E-Commerce_Training_with_Khurram_Mirza__2__44e8d7c1.png': {
+    srcSet:
+      '/assets/optimized/about-seminar-4-640.webp 640w, /assets/optimized/about-seminar-4-1100.webp 1100w',
+    width: 1672,
+    height: 941,
+  },
   '/src/assets/images/hero_ecommerce_agency_1796460800269.jpg': {
     srcSet:
       '/assets/optimized/hero_ecommerce_agency_1796460800269-480.webp 480w, /assets/optimized/hero_ecommerce_agency_1796460800269-900.webp 900w',

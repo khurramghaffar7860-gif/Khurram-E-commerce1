@@ -22,7 +22,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 lg:h-32 flex items-center justify-between gap-4 lg:gap-6">
         <Link
           to="/"
           aria-label="Khurram Business Consulting Home"
@@ -31,24 +31,25 @@ export function Navbar() {
           <picture>
             <source
               type="image/webp"
-              srcSet="/assets/optimized/logo-160.webp 1x, /assets/optimized/logo-320.webp 2x"
+              srcSet="/assets/optimized/logo-160.webp 160w, /assets/optimized/logo-320.webp 320w"
+              sizes="(min-width: 1024px) 112px, (min-width: 640px) 96px, 80px"
             />
             <img
               src="/assets/aistudio/brown_minimalist_excavator_logo_design_950e2496.png"
               alt="Khurram Business Consulting"
-              width={80}
-              height={80}
+              width={112}
+              height={112}
               decoding="sync"
               fetchPriority="high"
               referrerPolicy="no-referrer"
-              className="h-16 sm:h-20 w-auto object-contain"
+              className="h-20 sm:h-24 lg:h-28 w-auto object-contain"
             />
           </picture>
         </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600"
         >
           {NAV_LINKS.map((link) => (
             <NavLink
